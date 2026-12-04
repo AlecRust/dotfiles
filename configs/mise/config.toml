@@ -13,7 +13,6 @@ ruby = { version = "latest", postinstall = "gem install bundler" }
 "npm:@google/gemini-cli" = "latest"
 "npm:@posthog/cli" = "latest"
 "npm:@sentry/cli" = "latest"
-"npm:@lhci/cli" = "latest"
 "npm:trash-cli" = "latest"
 "npm:retry-cli" = "latest"
 "npm:del-cli" = "latest"
