@@ -13,9 +13,6 @@ alias e="exit"
 alias h="history"
 alias ytd="yt-dlp"
 
-# Use latest curl (only when running interactively)
-alias curl='/opt/homebrew/opt/curl/bin/curl'
-
 # lsd (ls replacement)
 alias ls='lsd'
 alias l='ls -l'
@@ -30,7 +27,7 @@ alias cat="bat --paging=never"
 alias top="btop"
 
 # Reload the shell
-alias reload="source ~/.zshrc"
+alias reload="exec zsh"
 
 # Kill all Node.js processes
 alias killnode='killall node'
@@ -59,25 +56,10 @@ alias branch-size="git-lines"
 alias mdlint="markdownlint-cli2"
 
 # Always enable colored `grep` output
-# Note: `GREP_OPTIONS="--color=auto"` is deprecated, hence the alias usage.
 alias grep='grep --color=auto'
-alias fgrep='fgrep --color=auto'
-alias egrep='egrep --color=auto'
-
-# Update Zsh plugins and global mise tools
-alias update-shell="antidote update && mise upgrade --global"
-
-# Update Homebrew packages
-alias update-brew='brew update; brew upgrade; brew cleanup'
-
-# Update global Node packages
-alias update-node='npm update -g'
 
 # Update everything with topgrade
 alias update='topgrade'
-
-# Update global Ruby gems (rarely used)
-alias update-gems='gem update --system; gem update; gem cleanup'
 
 # Codex
 alias codex="codex --yolo"
@@ -88,13 +70,10 @@ alias claude="claude --dangerously-skip-permissions"
 # Flush Directory Service cache
 alias flush="dscacheutil -flushcache && killall -HUP mDNSResponder"
 
-# Clean up LaunchServices to remove duplicates in the “Open With” menu
-alias lscleanup="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -kill -r -domain local -domain system -domain user && killall Finder"
-
 # Get external IP address
 alias ip="dig +short myip.opendns.com @resolver1.opendns.com"
 
-# Get the IPv4 address of the interface used by the default route.
+# Get the IPv4 address of the interface used by the default route
 unalias localip 2>/dev/null || true
 localip() {
   local interface
@@ -103,7 +82,7 @@ localip() {
 }
 
 # List all IPv4 and IPv6 addresses associated with all network interfaces on the system
-alias ips="ifconfig -a | grep -o 'inet6\? \(addr:\)\?\s\?\(\(\([0-9]\+\.\)\{3\}[0-9]\+\)\|[a-fA-F0-9:]\+\)' | awk '{ sub(/inet6? (addr:)? ?/, \"\"); print }'"
+alias ips="ifconfig -a | awk '/^[[:space:]]+inet6? / { sub(/%.*/, \"\", \$2); print \$2 }'"
 
 # Trim new lines and copy to clipboard
 alias c="tr -d '\n' | pbcopy"
@@ -120,24 +99,10 @@ alias showdesktop="defaults write com.apple.finder CreateDesktop -bool true && k
 alias hidedesktop="defaults write com.apple.finder CreateDesktop -bool false && killall Finder"
 
 # Open random file in folder
-alias random-file="find . -type f | shuf | head -n1 | xargs -I {} open {}"
-
-# Disable Spotlight
-alias spotoff="sudo mdutil -a -i off"
-
-# Enable Spotlight
-alias spoton="sudo mdutil -a -i on"
+alias random-file="find . -type f -print0 | gshuf -z -n 1 | xargs -0 open"
 
 # Disable sleep entirely, including on lid close (for overnight agent runs)
 alias sleepoff="sudo pmset -a disablesleep 1"
 
 # Restore normal sleep behaviour
 alias sleepon="sudo pmset -a disablesleep 0"
-
-# PlistBuddy alias, because sometimes `defaults` just doesn’t cut it
-alias plistbuddy="/usr/libexec/PlistBuddy"
-
-# Intuitive map function
-# For example, to list all directories that contain a certain file:
-# find . -name .gitattributes | map dirname
-alias map="xargs -n1"

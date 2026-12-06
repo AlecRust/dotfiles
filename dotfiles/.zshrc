@@ -6,8 +6,8 @@ export DO_NOT_TRACK=1
 # Add timestamp display to `history` command
 export HIST_STAMPS="dd.mm.yyyy"
 
-# Set VSCode as the default editor
-export EDITOR="code"
+# Set VS Code as the default editor
+export EDITOR="code --wait"
 
 # Change lsd "overly permissive permissions" indicator to be more readable
 export LS_COLORS="$LS_COLORS:ow=30;101:"
@@ -15,14 +15,8 @@ export LS_COLORS="$LS_COLORS:ow=30;101:"
 # Stop mas from triggering Spotlight re-indexing
 export MAS_NO_AUTO_INDEX=1
 
-# Extend PATH
-# 1. Add GNU versions of core utilities to start of PATH to override defaults
-# NOTE: Overriding core utils with GNU equivalents causes 'brew doctor' warnings
-export PATH="$HOMEBREW_PREFIX/opt/coreutils/libexec/gnubin:$PATH"
-export PATH="$HOMEBREW_PREFIX/opt/findutils/libexec/gnubin:$PATH"
-export PATH="$HOMEBREW_PREFIX/opt/gnu-sed/libexec/gnubin:$PATH"
-export PATH="$HOMEBREW_PREFIX/opt/gnu-tar/libexec/gnubin:$PATH"
-export PATH="$HOMEBREW_PREFIX/opt/grep/libexec/gnubin:$PATH"
+# Deduplicate PATH entries and extend PATH
+typeset -U PATH
 export PATH="$HOMEBREW_PREFIX/opt/libpq/bin:$PATH"
 
 # Load Antidote and plugins
