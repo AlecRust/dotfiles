@@ -65,7 +65,6 @@ brew "yt-dlp"
 brew "zoxide"
 
 # Fonts
-cask "font-fira-code"
 cask "font-fira-code-nerd-font"
 
 # General apps

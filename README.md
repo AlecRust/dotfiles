@@ -49,14 +49,14 @@ My macOS setup.
         - General: Disable modifying of global `.gitconfig`
         - General: Set terminal app to Warp
         - General: Enable "Open links on GitHub.com with Sourcetree"
-        - Diff: Set font to Fira Code 12pt
+        - Diff: Set font to FiraCode Nerd Font 12pt
         - Diff: Set diff tool to Kaleidoscope
         - Diff: Remove `Gemfile.lock` from "Ignore File Patterns"
         - Git: Click "Use System Git" and select `/opt/homebrew/bin/git`
         - Git: Enable "Use rebase instead of merge by default for tracked branches"
         - Advanced: Enable "Allow force push"
     - Kaleidoscope
-        - Set font to Fira Code 12pt
+        - Set font to FiraCode Nerd Font 12pt
         - Set terminal app to Warp
 
 ### Backup Files

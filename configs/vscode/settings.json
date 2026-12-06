@@ -1,6 +1,6 @@
 {
   // Editor
-  "editor.fontFamily": "Fira Code, monospace",
+  "editor.fontFamily": "FiraCode Nerd Font, monospace",
   "editor.fontSize": 17,
   "editor.lineHeight": 28,
   "editor.renderWhitespace": "boundary",
