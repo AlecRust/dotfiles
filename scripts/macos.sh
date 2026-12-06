@@ -45,6 +45,11 @@ defaults write com.apple.dock autohide -bool true
 
 # Enable trackpad tap to click
 defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
+defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+
+# Show battery percentage in Control Centre / menu bar
+defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -bool true
 
 # Expand save panel by default
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
@@ -57,18 +62,16 @@ defaults write NSGlobalDomain PMPrintingExpandedStateForPrint2 -bool true
 # Save to disk (not to iCloud) by default
 defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
 
-# Disable automatic capitalization as it’s annoying when typing code
+# Disable automatic capitalization and period substitution as they’re annoying when typing code
 defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
 
 # Disable smart quotes and dashes as they’re annoying when typing code
 defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
 
 # Enable Tab navigation between controls
-defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
-
-# Finder: disable window animations and Get Info animations
-defaults write com.apple.finder DisableAllAnimations -bool true
+defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
 
 # Set Desktop as the default location for new Finder windows
 defaults write com.apple.finder NewWindowTarget -string "PfDe"
@@ -157,24 +160,24 @@ defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
 
 echo "==> 📜 Removing apps from Dock"
 
-dockutil --remove "App Store" || true
-dockutil --remove "Apps" || true
-dockutil --remove "Calendar" || true
-dockutil --remove "Contacts" || true
-dockutil --remove "FaceTime" || true
-dockutil --remove "Freeform" || true
-dockutil --remove "Keynote" || true
-dockutil --remove "Mail" || true
-dockutil --remove "Maps" || true
-dockutil --remove "Music" || true
-dockutil --remove "News" || true
-dockutil --remove "Notes" || true
-dockutil --remove "Numbers" || true
-dockutil --remove "Pages" || true
-dockutil --remove "Photos" || true
-dockutil --remove "Podcasts" || true
-dockutil --remove "Safari" || true
-dockutil --remove "TV" || true
+dockutil --remove "App Store" --no-restart || true
+dockutil --remove "Apps" --no-restart || true
+dockutil --remove "Calendar" --no-restart || true
+dockutil --remove "Contacts" --no-restart || true
+dockutil --remove "FaceTime" --no-restart || true
+dockutil --remove "Freeform" --no-restart || true
+dockutil --remove "Keynote" --no-restart || true
+dockutil --remove "Mail" --no-restart || true
+dockutil --remove "Maps" --no-restart || true
+dockutil --remove "Music" --no-restart || true
+dockutil --remove "News" --no-restart || true
+dockutil --remove "Notes" --no-restart || true
+dockutil --remove "Numbers" --no-restart || true
+dockutil --remove "Pages" --no-restart || true
+dockutil --remove "Photos" --no-restart || true
+dockutil --remove "Podcasts" --no-restart || true
+dockutil --remove "Safari" --no-restart || true
+dockutil --remove "TV" --no-restart || true
 
 echo "==> 📜 Setting default file extension associations"
 
@@ -183,3 +186,6 @@ infat --config "$HOME/.config/infat/config.toml"
 echo "==> 📜 Setting dark system appearance"
 
 dark-mode on
+
+# Restart affected apps so settings take effect immediately
+killall Dock Finder SystemUIServer || true
