@@ -126,6 +126,10 @@
 	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
 
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
 # This is set in ~/.extra but duplicated here as gets added automatically
 [user]
 	name = Alec Rust
