@@ -36,7 +36,6 @@ My macOS setup.
 2. Set up remote connections
 
     - Set up GitHub connection with `gh auth login`
-    - Import GPG keys or create with `gpg --full-generate-key` and [add to GitHub](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-gpg-key)
     - In 1Password Developer settings, enable CLI integration, SSH Agent and MCP integration
     - Copy SSH keys from each machine on local network with `ssh-copy-id`
 
@@ -72,5 +71,4 @@ Backup these files/folders from old machine and restore on new machine:
 - `~/Desktop`
 - `~/SynologyDrive`
 - `~/projects`
-- [Exported](https://gpgtools.tenderapp.com/kb/gpg-keychain-faq/backup-or-transfer-your-keys#backup-single-key) GPG keys
 - [Exported](https://localwp.com/help-docs/getting-started/how-to-export-a-wordpress-site-on-local/) Local sites

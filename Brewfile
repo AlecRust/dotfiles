@@ -69,7 +69,6 @@ cask "font-fira-code-nerd-font"
 
 # General apps
 cask "cap"
-cask "gpg-suite-no-mail"
 cask "helium-browser"
 cask "anomalyco/tap/hex", trusted: true
 cask "iina"

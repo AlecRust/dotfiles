@@ -157,15 +157,10 @@
 	helper = !/opt/homebrew/bin/gh auth git-credential
 
 # This is set in ~/.extra but duplicated here as gets added automatically
-# NOTE: Yes, it's OK that `signingKey` is public
 [user]
 	name = Alec Rust
 	email = me@alecrust.com
-	signingKey = EB374231DBCA5067
-
-# Note: leave gpg.program unset by default. If you want GPG signing,
-# configure it explicitly (e.g. gpg.program=/usr/local/bin/gpg) or use -S.
 
 [commit]
-	# Default to unsigned commits (you can still sign per-commit with -S)
+	# Default to unsigned commits (use 1Password SSH signing if enabling later)
 	gpgsign = false
