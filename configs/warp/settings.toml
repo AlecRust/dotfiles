@@ -31,12 +31,12 @@ show_project_explorer = true
 show_global_search = true
 
 [code.indexing]
-agent_mode_codebase_context_auto_indexing = true
+agent_mode_codebase_context_auto_indexing = false
 
 [general]
 restore_session = false
 login_item = false
-default_session_mode = "agent"
+default_session_mode = "terminal"
 
 [terminal.input]
 error_underlining_enabled = false
@@ -61,8 +61,9 @@ nld_in_terminal_enabled = false
 
 [agents.warp_agent.other]
 should_render_use_agent_toolbar_for_user_commands = false
-show_agent_notifications = true
-show_conversation_history = true
+
+[agents.third_party]
+should_render_cli_agent_toolbar = false
 
 [agents.execution_profiles]
 
@@ -102,9 +103,6 @@ read_files = "agent_decides"
 run_agents = "always_ask"
 web_search_enabled = true
 write_to_pty = "always_ask"
-
-[agents.third_party]
-should_render_cli_agent_toolbar = true
 
 [account]
 is_settings_sync_enabled = false
