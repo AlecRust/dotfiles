@@ -1,9 +1,10 @@
 [tools]
 go = "latest"
-node = { version = "lts", postinstall = "npm install -g node-gyp" }
+node = "lts"
+pnpm = "latest"
 bun = { version = "latest", minimum_release_age = "0s" }
 python = "latest"
-ruby = { version = "latest", postinstall = "gem install bundler" }
+ruby = "latest"
 
 # Standalone CLI tools are managed independently of runtime upgrades.
 "npm:npm-check-updates" = "latest"

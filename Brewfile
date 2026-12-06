@@ -34,7 +34,6 @@ brew "imagemagick"
 brew "libpq"
 brew "mise"
 brew "php"
-brew "pnpm"
 brew "ripgrep"
 brew "shellcheck"
 brew "stripe/stripe-cli/stripe", trusted: true
