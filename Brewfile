@@ -1,5 +1,3 @@
-tap "stripe/stripe-cli"
-
 # Core macOS utilities
 brew "bash"
 brew "coreutils"
@@ -14,11 +12,9 @@ brew "nano"
 brew "openssh"
 brew "rsync"
 brew "vim"
-brew "wget"
 brew "zsh"
 
 # Development tools
-brew "ack"
 brew "actionlint"
 brew "agent-browser"
 brew "awscli"
@@ -63,7 +59,6 @@ brew "mas"
 brew "rclone"
 brew "rename"
 brew "starship"
-brew "subversion"
 brew "tlrc"
 brew "topgrade"
 brew "yt-dlp"
