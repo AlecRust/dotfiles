@@ -12,6 +12,6 @@ only = [
 
 assume_yes = true
 cleanup = true
-no_retry = true
+ask_retry = false
 show_skipped = true
-no_self_update = true
+disable = ["self_update"]
