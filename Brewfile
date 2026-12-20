@@ -19,7 +19,6 @@ brew "actionlint"
 brew "agent-browser"
 brew "awscli"
 brew "composer"
-brew "dnsimple/tap/dnsimple", trusted: true
 brew "flyctl"
 brew "gh"
 brew "git-cliff"
