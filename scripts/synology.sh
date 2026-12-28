@@ -17,6 +17,10 @@ symlink() {
 }
 
 # Symlink synced app settings and scripts if present
+if [ -d "$HOME/SynologyDrive/Apps/Raycast/scripts" ]; then
+  find "$HOME/SynologyDrive/Apps/Raycast/scripts" -type f \( -name '*.sh' -o -name '*.applescript' \) -exec chmod u+x {} +
+  symlink "$HOME/SynologyDrive/Apps/Raycast/scripts" "$HOME/raycast-scripts"
+fi
 if [ -d "$HOME/SynologyDrive/Apps/macbook-scripts" ]; then
   find "$HOME/SynologyDrive/Apps/macbook-scripts" -type f -name '*.sh' -exec chmod u+x {} +
   symlink "$HOME/SynologyDrive/Apps/macbook-scripts" "$HOME/scripts"
