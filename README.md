@@ -14,13 +14,21 @@ My macOS setup.
     git clone https://github.com/AlecRust/dotfiles ~/projects/personal/dotfiles
     ```
 
-4. Run the setup script:
+4. Install the Homebrew bundle and bootstrap the Mac
 
     ```sh
-    ~/projects/personal/dotfiles/setup.sh
+    cd ~/projects/personal/dotfiles
+    brew bundle install --no-upgrade
+    mise trust
+    mise bootstrap
     ```
 
-5. Complete [manual steps](#manual-steps)
+5. Restart the Mac and complete the [manual steps](#manual-steps)
+
+Use `~/.extra` for optional machine-specific shell settings.
+
+Run `mise dot apply` from this checkout to refresh just the dotfile links.
+`mise bootstrap` also runs the Synology and macOS scripts each time.
 
 ### Manual Steps
 

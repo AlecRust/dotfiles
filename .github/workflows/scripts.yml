@@ -12,20 +12,22 @@ jobs:
       - name: Parse Brewfile
         run: brew bundle list --all --file Brewfile >/dev/null
 
-  shell:
-    name: shell.sh
+  bootstrap:
+    name: Bootstrap
     runs-on: macos-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
       - name: Install mise
         run: brew install mise
-      - name: Test dotfile links and Sublime Text theme in a temporary home
+      - name: Test bootstrap in a temporary home
         run: |
           HOME="$(mktemp -d)"
           export HOME
           mise trust
-          ./scripts/shell.sh
+          mise bootstrap --only repos,dotfiles
+          ./scripts/synology.sh
           mise bootstrap repos status --missing
           mise dot apply
           mise dot status --missing
+          mise bootstrap --only files,macos-defaults,final-hook --dry-run

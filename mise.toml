@@ -9,6 +9,12 @@
 "~/Library/Application Support/Code/User/settings.json" = "configs/vscode/settings.json"
 "~/Library/Application Support/Sublime Text/Packages/User" = { source = "configs/sublime", mode = "symlink-each", manifest = "git" }
 
+[bootstrap.hooks]
+final = [
+  '"{{ config_root }}/scripts/synology.sh"',
+  '"{{ config_root }}/scripts/macos.sh"',
+]
+
 [bootstrap.repos]
 "~/Library/Application Support/Sublime Text/Packages/Theme - Afterglow" = { url = "https://github.com/Yabatadesign/afterglow-theme/" }
 

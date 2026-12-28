@@ -1,8 +1,6 @@
 #!/bin/sh
 set -e
 
-REPO_PATH="$(cd "$(dirname "$0")/.." && pwd)"
-
 echo "==> 📜 Changing macOS settings"
 
 # Set computer name so alecs-macbook.local is a hostname
@@ -10,8 +8,6 @@ sudo scutil --set ComputerName "Alec's MacBook"
 sudo scutil --set HostName "alecs-macbook"
 sudo scutil --set LocalHostName "alecs-macbook"
 sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string "alecs-macbook"
-
-mise --cd "$REPO_PATH" bootstrap --only files,macos-defaults
 
 echo "==> 📜 Removing apps from Dock"
 
