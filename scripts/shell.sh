@@ -18,8 +18,8 @@ symlink() {
   echo "✅ Created symlink $source -> $target"
 }
 
-echo "==> 🔗 Symlinking dotfiles and app settings"
-mise --cd "$REPO_PATH" dot apply
+echo "==> 🔗 Setting up dotfiles and the Sublime Text theme"
+mise --cd "$REPO_PATH" bootstrap --only repos,dotfiles
 
 # Symlink synced app settings and scripts if present
 if [ -d "$HOME/SynologyDrive/Apps/macbook-scripts" ]; then

@@ -7,3 +7,6 @@
 "~/.warp/settings.toml" = "configs/warp/settings.toml"
 "~/Library/Application Support/Code/User/settings.json" = "configs/vscode/settings.json"
 "~/Library/Application Support/Sublime Text/Packages/User" = { source = "configs/sublime", mode = "symlink-each", manifest = "git" }
+
+[bootstrap.repos]
+"~/Library/Application Support/Sublime Text/Packages/Theme - Afterglow" = { url = "https://github.com/Yabatadesign/afterglow-theme/" }
