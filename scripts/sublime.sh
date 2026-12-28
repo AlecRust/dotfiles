@@ -1,7 +1,6 @@
 #!/bin/sh
 set -e
 
-REPO_PATH="$(cd "$(dirname "$0")/.." && pwd)"
 SUBLIME_PACKAGES_DIR="$HOME/Library/Application Support/Sublime Text/Packages"
 THEME_DIR="$SUBLIME_PACKAGES_DIR/Theme - Afterglow"
 
@@ -14,12 +13,4 @@ else
   echo "==> 📜 Installing Sublime Text theme"
   mkdir -p "$SUBLIME_PACKAGES_DIR"
   git clone https://github.com/Yabatadesign/afterglow-theme/ "$THEME_DIR"
-fi
-
-echo "==> 🔗 Symlinking Sublime Text settings and keybindings"
-
-if [ -z "$CI" ]; then
-  mkdir -p "$SUBLIME_PACKAGES_DIR/User"
-  ln -sf "$REPO_PATH/configs/sublime/Preferences.sublime-settings" "$HOME/Library/Application Support/Sublime Text/Packages/User/Preferences.sublime-settings"
-  ln -sf "$REPO_PATH/configs/sublime/Default (OSX).sublime-keymap" "$HOME/Library/Application Support/Sublime Text/Packages/User/Default (OSX).sublime-keymap"
 fi

@@ -18,17 +18,16 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-      - name: Run shell.sh
-        run: HOME="$(mktemp -d)" ./scripts/shell.sh
-
-  vscode:
-    name: vscode.sh
-    runs-on: macos-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-      - name: Run vscode.sh
-        run: ./scripts/vscode.sh
+      - name: Install mise
+        run: brew install mise
+      - name: Test dotfile links in a temporary home
+        run: |
+          HOME="$(mktemp -d)"
+          export HOME
+          mise trust
+          ./scripts/shell.sh
+          mise dot apply
+          mise dot status --missing
 
   sublime:
     name: sublime.sh

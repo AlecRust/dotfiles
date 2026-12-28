@@ -18,21 +18,8 @@ symlink() {
   echo "✅ Created symlink $source -> $target"
 }
 
-echo "==> 🔗 Symlinking dotfiles, configs and scripts to ~/"
-
-# Symlink dotfiles e.g. dotfiles/.aliases to ~/.aliases
-for file in "$REPO_PATH"/dotfiles/.*; do
-  if [ -f "$file" ]; then
-    symlink "$file" "$HOME/$(basename "$file")"
-  fi
-done
-
-# Symlink tool configs
-symlink "$REPO_PATH/configs/infat/config.toml" "$HOME/.config/infat/config.toml"
-symlink "$REPO_PATH/configs/mise/config.toml" "$HOME/.config/mise/config.toml"
-symlink "$REPO_PATH/configs/starship/starship.toml" "$HOME/.config/starship.toml"
-symlink "$REPO_PATH/configs/topgrade/topgrade.toml" "$HOME/.config/topgrade.toml"
-symlink "$REPO_PATH/configs/warp/settings.toml" "$HOME/.warp/settings.toml"
+echo "==> 🔗 Symlinking dotfiles and app settings"
+mise --cd "$REPO_PATH" dot apply
 
 # Symlink synced app settings and scripts if present
 if [ -d "$HOME/SynologyDrive/Apps/macbook-scripts" ]; then

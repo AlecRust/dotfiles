@@ -1,0 +1,9 @@
+[dotfiles]
+"~" = { source = "dotfiles", mode = "symlink-each", manifest = "git" }
+"~/.config/mise/config.toml" = "configs/mise/config.toml"
+"~/.config/infat/config.toml" = "configs/infat/config.toml"
+"~/.config/starship.toml" = "configs/starship/starship.toml"
+"~/.config/topgrade.toml" = "configs/topgrade/topgrade.toml"
+"~/.warp/settings.toml" = "configs/warp/settings.toml"
+"~/Library/Application Support/Code/User/settings.json" = "configs/vscode/settings.json"
+"~/Library/Application Support/Sublime Text/Packages/User" = { source = "configs/sublime", mode = "symlink-each", manifest = "git" }
