@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: shellcheck scripts/*.sh
+      - uses: jdx/arbitre@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
+
+  bootstrap:
+    name: Bootstrap
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Parse Brewfile
+        run: brew bundle list --all --file Brewfile >/dev/null
+      - name: Install mise
+        run: brew install mise
+      - name: Test bootstrap in a temporary home
+        run: |
+          HOME="$(mktemp -d)"
+          export HOME
+          mise trust
+          mise bootstrap --only repos,dotfiles
+          ./scripts/synology.sh
+          mise bootstrap repos status --missing
+          mise dot status --missing
+          mise dot apply
+          mise dot status --missing
+          mise bootstrap --only files,macos-defaults,final-hook --dry-run
+
+          # A regular file must survive a conflicting link.
+          test -L "$HOME/.zshrc"
+          mv "$HOME/.zshrc" "$HOME/.zshrc.link"
+          echo 'local settings' > "$HOME/.zshrc"
+          if mise dot apply 2>"$HOME/conflict.log"; then
+            echo "Expected mise to refuse to overwrite .zshrc"
+            exit 1
+          fi
+          grep -Fq '.zshrc' "$HOME/conflict.log"
+          grep -qx 'local settings' "$HOME/.zshrc"

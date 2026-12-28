@@ -7,6 +7,7 @@ python = "latest"
 ruby = "latest"
 
 # Standalone CLI tools are managed independently of runtime upgrades.
+arbitre = "latest"
 "npm:npm-check-updates" = "latest"
 "npm:npm-check" = "latest"
 "npm:xcodebuildmcp" = "latest"

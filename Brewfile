@@ -15,7 +15,6 @@ brew "vim"
 brew "zsh"
 
 # Development tools
-brew "actionlint"
 brew "agent-browser"
 brew "awscli"
 brew "composer"
