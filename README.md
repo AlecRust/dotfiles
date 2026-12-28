@@ -39,6 +39,7 @@ My macOS setup.
 
 3. Set up other apps
 
+    - If Synology Drive was still syncing during setup, run `~/projects/personal/dotfiles/scripts/synology.sh` once it finishes
     - Import Raycast settings from `~/SynologyDrive/Apps/Raycast`
     - Disable "Hardware Media Key Handling" at `helium://flags`
     - Enable "Show features for web developers" at `Safari > Settings > Advanced`
