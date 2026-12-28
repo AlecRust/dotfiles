@@ -1,3 +1,4 @@
+# Machine setup for this checkout. Global tools and settings live in configs/mise/config.toml.
 [dotfiles]
 "~" = { source = "dotfiles", mode = "symlink-each", manifest = "git" }
 "~/.config/mise/config.toml" = "configs/mise/config.toml"
@@ -10,3 +11,84 @@
 
 [bootstrap.repos]
 "~/Library/Application Support/Sublime Text/Packages/Theme - Afterglow" = { url = "https://github.com/Yabatadesign/afterglow-theme/" }
+
+[bootstrap.directories."~/screenshots"]
+
+[bootstrap.settings.macos]
+defaults_entries = [
+  # Expand these Get Info panes without changing the others.
+  { domain = "com.apple.finder", key = "FXInfoPanesExpanded", path = ["General"], value = true },
+  { domain = "com.apple.finder", key = "FXInfoPanesExpanded", path = ["OpenWith"], value = true },
+  { domain = "com.apple.finder", key = "FXInfoPanesExpanded", path = ["Privileges"], value = true },
+  { domain = "com.apple.controlcenter", key = "BatteryShowPercentage", host = "current", value = true },
+  { domain = "com.apple.ImageCapture", key = "disableHotPlug", host = "current", value = true },
+]
+
+[bootstrap.settings.macos.dock]
+autohide = true
+tilesize = 50
+show_recents = false
+mru_spaces = false
+autohide_delay = 0
+autohide_time_modifier = 0
+
+[bootstrap.settings.macos.finder]
+show_all_files = true
+show_pathbar = true
+show_status_bar = true
+show_extensions_warning = false
+sort_folders_first = true
+preferred_view_style = "list"
+save_new_documents_to_cloud = false
+
+[bootstrap.settings.macos.keyboard]
+key_repeat = 1
+initial_key_repeat = 10
+automatic_capitalization = false
+
+[bootstrap.settings.macos.trackpad]
+tap_to_click = true
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleShowAllExtensions = true
+"com.apple.mouse.tapBehavior" = 1
+NSNavPanelExpandedStateForSaveMode = true
+NSNavPanelExpandedStateForSaveMode2 = true
+PMPrintingExpandedStateForPrint = true
+PMPrintingExpandedStateForPrint2 = true
+NSAutomaticPeriodSubstitutionEnabled = false
+NSAutomaticQuoteSubstitutionEnabled = false
+NSAutomaticDashSubstitutionEnabled = false
+AppleKeyboardUIMode = 2
+"com.apple.springing.enabled" = true
+"com.apple.springing.delay" = 0.0
+
+[bootstrap.settings.macos.defaults."com.apple.screencapture"]
+location = "{{ env.HOME }}/screenshots"
+type = "png"
+disable-shadow = true
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+ShowExternalHardDrivesOnDesktop = true
+ShowRemovableMediaOnDesktop = true
+ShowMountedServersOnDesktop = false
+NewWindowTarget = "PfDe"
+NewWindowTargetPath = "file://{{ env.HOME }}/Desktop/"
+_FXShowPosixPathInTitle = true
+FXDefaultSearchScope = "SCcf"
+WarnOnEmptyTrash = false
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+mineffect = "scale"
+minimize-to-application = true
+enable-spring-load-actions-on-all-items = true
+show-process-indicators = true
+launchanim = false
+showhidden = true
+
+[bootstrap.settings.macos.defaults."com.apple.desktopservices"]
+DSDontWriteNetworkStores = true
+DSDontWriteUSBStores = true
+
+[bootstrap.settings.macos.defaults."com.apple.TimeMachine"]
+DoNotOfferNewDisksForBackup = true
