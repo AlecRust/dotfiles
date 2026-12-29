@@ -10,6 +10,7 @@
 "~/.zsh_plugins.txt" = "dotfiles/.zsh_plugins.txt"
 "~/.zshrc" = "dotfiles/.zshrc"
 
+"~/.config/git/allowed_signers" = "configs/git/allowed_signers"
 "~/.config/mise/config.toml" = "configs/mise/config.toml"
 "~/.config/infat/config.toml" = "configs/infat/config.toml"
 "~/.config/starship.toml" = "configs/starship/starship.toml"

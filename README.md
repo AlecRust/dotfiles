@@ -43,6 +43,7 @@ Run `mise dot apply` from this checkout to refresh just the dotfile links.
 
     - Set up GitHub connection with `gh auth login`
     - In 1Password Developer settings, enable CLI integration, SSH Agent and MCP integration
+    - Check that 1Password’s `Git signing` key is listed under [GitHub signing keys](https://github.com/settings/keys)
     - Copy SSH keys from each machine on local network with `ssh-copy-id`
 
 3. Set up other apps
