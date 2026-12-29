@@ -148,3 +148,6 @@
 
 [tag]
 	gpgSign = true
+
+[include]
+	path = ~/.gitconfig.local

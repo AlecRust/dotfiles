@@ -25,7 +25,7 @@ My macOS setup.
 
 5. Restart the Mac and complete the [manual steps](#manual-steps)
 
-Use `~/.extra` for optional machine-specific shell settings.
+Use `~/.extra` for machine-specific shell settings and `~/.gitconfig.local` for Git overrides such as your email address or signing key. Both files are optional.
 
 Run `mise dot apply` from this checkout to refresh just the dotfile links.
 `mise bootstrap` also runs the Synology and macOS scripts each time.
@@ -72,6 +72,7 @@ Backup these files/folders from old machine and restore on new machine:
 
 - `~/.config`
 - `~/.extra`
+- `~/.gitconfig.local`
 - `~/.ssh`
 - `~/.zsh_history`
 - `~/docker`
