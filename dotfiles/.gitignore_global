@@ -17,3 +17,5 @@ Thumbs.db
 .env
 .envrc
 .mise.toml
+
+**/.claude/settings.local.json
